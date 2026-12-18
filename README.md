@@ -17,26 +17,5 @@ streamlit run app.py
 ```
 It opens at http://localhost:8501. Restart it after changing `.env`.
 
-## Deploy free on Streamlit Community Cloud
-1. Put this folder in its own GitHub repository (`.gitignore` already keeps `.env` and secrets out).
-2. share.streamlit.io -> sign in with GitHub -> New app -> pick the repository, branch `main`, main file `app.py`.
-3. Advanced settings -> Secrets -> paste (with your real key):
-```
-LLM_API_KEY = "your-key"
-LLM_BASE_URL = "https://openrouter.ai/api/v1"
-LLM_MODEL = "openrouter/free"
-```
-4. Deploy. Updating later: `git add . && git commit -m "update" && git push`.
 
-## Saving progress
-Streamlit forgets everything when the tab is closed. Use **Save my progress** (sidebar) to download a small file and
-**Load saved progress** to restore it next time.
-
-## Files
-- `app.py` - the Streamlit interface   - `core.py` - AI calls, validation, progress, export glue (no Streamlit inside)
-- `exporter.py` - PDF/Word builder      - `resources.json` - curated free courses and YouTube channels (edit to add more)
-- `tests/` - `test_core.py`, `test_app_flow.py` (runs app.py through `fake_streamlit.py`), run with `python tests/test_core.py`
-
-## About the links
-All courses are free to learn; each says what applies to certificates. Items marked [checked] were verified in
 December 2026; the rest are official landing pages that were not re-checked. YouTube topic links are live searches.
